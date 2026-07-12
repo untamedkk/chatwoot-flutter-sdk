@@ -1,6 +1,5 @@
-
 import 'package:flutter/material.dart';
-import 'package:flutter_chat_ui/flutter_chat_ui.dart';
+import 'package:flutter_chat_core/flutter_chat_core.dart';
 
 const CHATWOOT_COLOR_PRIMARY = Color(0xff1f93ff);
 const CHATWOOT_BG_COLOR = Color(0xfff4f6fb);
@@ -8,11 +7,11 @@ const CHATWOOT_AVATAR_COLORS = [CHATWOOT_COLOR_PRIMARY];
 const PRIMARY = CHATWOOT_COLOR_PRIMARY;
 
 /// Default chatwoot chat theme which extends [ChatTheme]
-@immutable
+// @immutable
 class ChatwootChatTheme extends ChatTheme {
   /// Creates a chatwoot chat theme. Use this constructor if you want to
   /// override only a couple of variables.
-  const ChatwootChatTheme({
+  ChatwootChatTheme({
     Widget? attachmentButtonIcon,
     Color backgroundColor = CHATWOOT_BG_COLOR,
     TextStyle dateDividerTextStyle = const TextStyle(
@@ -57,13 +56,13 @@ class ChatwootChatTheme extends ChatTheme {
     ),
     Color receivedMessageDocumentIconColor = PRIMARY,
     TextStyle receivedMessageLinkDescriptionTextStyle = const TextStyle(
-      color: primary,
+      // color: primary,
       fontSize: 14,
       fontWeight: FontWeight.w400,
       height: 1.428,
     ),
     TextStyle receivedMessageLinkTitleTextStyle = const TextStyle(
-      color: primary,
+      // color: primary,
       fontSize: 16,
       fontWeight: FontWeight.w800,
       height: 1.375,
@@ -99,7 +98,7 @@ class ChatwootChatTheme extends ChatTheme {
     ),
     List<Color> userAvatarNameColors = CHATWOOT_AVATAR_COLORS,
     TextStyle userAvatarTextStyle = const TextStyle(
-      color: primary,
+      // color: primary,
       fontSize: 12,
       fontWeight: FontWeight.w800,
       height: 1.333,
@@ -113,85 +112,98 @@ class ChatwootChatTheme extends ChatTheme {
     EdgeInsets? attachmentButtonMargin,
     EdgeInsets dateDividerMargin = const EdgeInsets.all(8),
     Color inputSurfaceTintColor = Colors.blueAccent,
-    double inputElevation= 0,
+    double inputElevation = 0,
     EdgeInsets inputMargin = const EdgeInsets.all(8),
-    EdgeInsets inputPadding= const EdgeInsets.all(8),
-    double messageInsetsHorizontal= 8,
-    double messageInsetsVertical= 8,
-    double messageMaxWidth= 500,
-    TextStyle receivedEmojiMessageTextStyle= const TextStyle(),
-    EdgeInsets sendButtonMargin= const EdgeInsets.all(8),
-    TextStyle sentEmojiMessageTextStyle= const TextStyle(),
-    EdgeInsets statusIconPadding= const EdgeInsets.all(8),
-    SystemMessageTheme systemMessageTheme= const SystemMessageTheme(
-        margin: const EdgeInsets.all(8),
-        textStyle: const TextStyle()
-    ),
-    TypingIndicatorTheme typingIndicatorTheme= const TypingIndicatorTheme(
-        animatedCirclesColor: primary,
-        animatedCircleSize: 8,
-        bubbleBorder: const BorderRadius.all(const Radius.circular(8)),
-        bubbleColor: Colors.white,
-        countAvatarColor: primary,
-        countTextColor: Colors.black87,
-        multipleUserTextStyle: const TextStyle()
-    ),
-    UnreadHeaderTheme unreadHeaderTheme= const UnreadHeaderTheme(
-        color: CHATWOOT_COLOR_PRIMARY,
-        textStyle: const TextStyle()
-    ),
-    Color userAvatarImageBackgroundColor= Colors.white,
+    EdgeInsets inputPadding = const EdgeInsets.all(8),
+    double messageInsetsHorizontal = 8,
+    double messageInsetsVertical = 8,
+    double messageMaxWidth = 500,
+    TextStyle receivedEmojiMessageTextStyle = const TextStyle(),
+    EdgeInsets sendButtonMargin = const EdgeInsets.all(8),
+    TextStyle sentEmojiMessageTextStyle = const TextStyle(),
+    EdgeInsets statusIconPadding = const EdgeInsets.all(8),
+    // SystemMessageTheme systemMessageTheme = const SystemMessageTheme(
+    //     margin: const EdgeInsets.all(8), textStyle: const TextStyle()),
+    // TypingIndicatorTheme typingIndicatorTheme = const TypingIndicatorTheme(
+    //     animatedCirclesColor: primary,
+    //     animatedCircleSize: 8,
+    //     bubbleBorder: const BorderRadius.all(const Radius.circular(8)),
+    //     bubbleColor: Colors.white,
+    //     countAvatarColor: primary,
+    //     countTextColor: Colors.black87,
+    //     multipleUserTextStyle: const TextStyle()),
+    // UnreadHeaderTheme unreadHeaderTheme = const UnreadHeaderTheme(
+    //     color: CHATWOOT_COLOR_PRIMARY, textStyle: const TextStyle()),
+    Color userAvatarImageBackgroundColor = Colors.white,
   }) : super(
-          attachmentButtonIcon: attachmentButtonIcon,
-          backgroundColor: backgroundColor,
-          dateDividerTextStyle: dateDividerTextStyle,
-          deliveredIcon: deliveredIcon,
-          documentIcon: documentIcon,
-          emptyChatPlaceholderTextStyle: emptyChatPlaceholderTextStyle,
-          errorColor: errorColor,
-          errorIcon: errorIcon,
-          inputBackgroundColor: inputBackgroundColor,
-          inputBorderRadius: inputBorderRadius,
-          inputTextColor: inputTextColor,
-          inputTextStyle: inputTextStyle,
-          messageBorderRadius: messageBorderRadius,
-          primaryColor: primaryColor,
-          receivedMessageBodyTextStyle: receivedMessageBodyTextStyle,
-          receivedMessageCaptionTextStyle: receivedMessageCaptionTextStyle,
-          receivedMessageDocumentIconColor: receivedMessageDocumentIconColor,
-          receivedMessageLinkDescriptionTextStyle:
-              receivedMessageLinkDescriptionTextStyle,
-          receivedMessageLinkTitleTextStyle: receivedMessageLinkTitleTextStyle,
-          secondaryColor: secondaryColor,
-          seenIcon: seenIcon,
-          sendButtonIcon: sendButtonIcon,
-          sendingIcon: sendingIcon,
-          sentMessageBodyTextStyle: sentMessageBodyTextStyle,
-          sentMessageCaptionTextStyle: sentMessageCaptionTextStyle,
-          sentMessageDocumentIconColor: sentMessageDocumentIconColor,
-          sentMessageLinkDescriptionTextStyle:
-              sentMessageLinkDescriptionTextStyle,
-          sentMessageLinkTitleTextStyle: sentMessageLinkTitleTextStyle,
-          userAvatarNameColors: userAvatarNameColors,
-          userAvatarTextStyle: userAvatarTextStyle,
-          userNameTextStyle: userNameTextStyle,
-          attachmentButtonMargin: attachmentButtonMargin,
-          dateDividerMargin: dateDividerMargin,
-          inputSurfaceTintColor: inputSurfaceTintColor,
-          inputElevation: inputElevation,
-          inputMargin: inputMargin,
-          inputPadding: inputPadding,
-          inputTextDecoration: const InputDecoration(),
-          messageInsetsHorizontal: messageInsetsHorizontal,
-          messageInsetsVertical: messageInsetsVertical,
-          messageMaxWidth: messageMaxWidth,
-          receivedEmojiMessageTextStyle: receivedEmojiMessageTextStyle,
-          sendButtonMargin: sendButtonMargin,
-          sentEmojiMessageTextStyle: sentEmojiMessageTextStyle,
-          statusIconPadding: statusIconPadding,
-          systemMessageTheme: systemMessageTheme,
-          typingIndicatorTheme: typingIndicatorTheme,
-          unreadHeaderTheme: unreadHeaderTheme,
-          userAvatarImageBackgroundColor: userAvatarImageBackgroundColor,
+          colors: ChatColors.light(),
+          shape: const BorderRadius.all(Radius.circular(12)),
+          typography: ChatTypography.standard(fontFamily: ''),
         );
+
+  //   super(
+  //   attachmentButtonIcon: attachmentButtonIcon,
+  //   backgroundColor: backgroundColor,
+  //   dateDividerTextStyle: dateDividerTextStyle,Ï
+  //   deliveredIcon: deliveredIcon,
+  //   documentIcon: documentIcon,
+  //   emptyChatPlaceholderTextStyle: emptyChatPlaceholderTextStyle,
+  //   errorColor: errorColor,
+  //   errorIcon: errorIcon,
+  //   inputBackgroundColor: inputBackgroundColor,
+  //   inputBorderRadius: inputBorderRadius,
+  //   inputTextColor: inputTextColor,
+  //   inputTextStyle: inputTextStyle,
+  //   messageBorderRadius: messageBorderRadius,
+  //   primaryColor: primaryColor,
+  //   receivedMessageBodyTextStyle: receivedMessageBodyTextStyle,
+  //   receivedMessageCaptionTextStyle: receivedMessageCaptionTextStyle,
+  //   receivedMessageDocumentIconColor: receivedMessageDocumentIconColor,
+  //   receivedMessageLinkDescriptionTextStyle:
+  //       receivedMessageLinkDescriptionTextStyle,
+  //   receivedMessageLinkTitleTextStyle: receivedMessageLinkTitleTextStyle,
+  //   secondaryColor: secondaryColor,
+  //   seenIcon: seenIcon,
+  //   sendButtonIcon: sendButtonIcon,
+  //   sendingIcon: sendingIcon,
+  //   sentMessageBodyTextStyle: sentMessageBodyTextStyle,
+  //   sentMessageCaptionTextStyle: sentMessageCaptionTextStyle,
+  //   sentMessageDocumentIconColor: sentMessageDocumentIconColor,
+  //   sentMessageLinkDescriptionTextStyle:
+  //       sentMessageLinkDescriptionTextStyle,
+  //   sentMessageLinkTitleTextStyle: sentMessageLinkTitleTextStyle,
+  //   userAvatarNameColors: userAvatarNameColors,
+  //   userAvatarTextStyle: userAvatarTextStyle,
+  //   userNameTextStyle: userNameTextStyle,
+  //   attachmentButtonMargin: attachmentButtonMargin,
+  //   dateDividerMargin: dateDividerMargin,
+  //   inputSurfaceTintColor: inputSurfaceTintColor,
+  //   inputElevation: inputElevation,
+  //   inputMargin: inputMargin,
+  //   inputPadding: inputPadding,
+  //   inputTextDecoration: const InputDecoration(),
+  //   messageInsetsHorizontal: messageInsetsHorizontal,
+  //   messageInsetsVertical: messageInsetsVertical,
+  //   messageMaxWidth: messageMaxWidth,
+  //   receivedEmojiMessageTextStyle: receivedEmojiMessageTextStyle,
+  //   sendButtonMargin: sendButtonMargin,
+  //   sentEmojiMessageTextStyle: sentEmojiMessageTextStyle,
+  //   statusIconPadding: statusIconPadding,
+  //   systemMessageTheme: systemMessageTheme,
+  //   typingIndicatorTheme: typingIndicatorTheme,
+  //   // unreadHeaderTheme: unreadHeaderTheme,
+  //   userAvatarImageBackgroundColor: userAvatarImageBackgroundColor,
+  //   colors: ChatColors.light(),
+  //   shape: const BorderRadius.all(Radius.circular(12)),
+  //   typography: ChatTypography.standard(fontFamily: ''),
+  // );
+
+  @override
+  ChatColors get colors => ChatColors.light();
+
+  @override
+  BorderRadiusGeometry get shape => BorderRadius.all(Radius.circular(12));
+
+  @override
+  ChatTypography get typography => ChatTypography.standard(fontFamily: '');
 }

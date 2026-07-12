@@ -47,8 +47,8 @@ class _MyHomePageState extends State<MyHomePage> {
         title: Text("Chatwoot Example"),
       ),
       body: ChatwootWidget(
-        websiteToken: "websiteToken",
-        baseUrl: "https://app.chatwoot.com",
+        websiteToken: "t5r6ePZ9UhN1AKgSFy5T5sUz",
+        baseUrl: "https://chat.fennec.mobi/",
         user: ChatwootUser(
           identifier: "test@test.com",
           name: "Tester test",

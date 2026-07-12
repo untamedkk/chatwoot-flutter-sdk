@@ -18,16 +18,16 @@ import 'package:easy_image_viewer/easy_image_viewer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_chat_types/flutter_chat_types.dart' as types;
 import 'package:flutter_chat_ui/flutter_chat_ui.dart';
+import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:mime/mime.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
-import 'package:http/http.dart' as http;
 
 
-class FileAttachment{
+class FileAttachment {
   final Uint8List bytes;
   final String name;
   final String path;
@@ -141,47 +141,47 @@ class ChatwootChat extends StatefulWidget {
   ///Horizontal padding is reduced if set to true
   final bool isPresentedInDialog;
 
-  const ChatwootChat(
-      {Key? key,
-      required this.baseUrl,
-      required this.inboxIdentifier,
-      this.userIdentityValidationKey,
-      this.enablePersistence = true,
-      this.user,
-      this.appBar,
-      this.onEndReached,
-      this.onEndReachedThreshold,
-      this.onMessageLongPress,
-      this.onMessageTap,
-      this.onSendPressed,
-      this.showUserAvatars = true,
-      this.showUserNames = true,
-      this.theme,
-      this.l10n = const ChatwootL10n(),
-      this.onWelcome,
-      this.onPing,
-      this.onConfirmedSubscription,
-      this.onMessageReceived,
-      this.onMessageSent,
-      this.onMessageDelivered,
-      this.onMessageUpdated,
-      this.onPersistedMessagesRetrieved,
-      this.onMessagesRetrieved,
-      this.onConversationStartedTyping,
-      this.onConversationStoppedTyping,
-      this.onConversationIsOnline,
-      this.onConversationIsOffline,
-      this.onAttachmentPressed,
-      this.openFile,
-      this.onError,
-      this.isPresentedInDialog = false})
+  const ChatwootChat({Key? key,
+    required this.baseUrl,
+    required this.inboxIdentifier,
+    this.userIdentityValidationKey,
+    this.enablePersistence = true,
+    this.user,
+    this.appBar,
+    this.onEndReached,
+    this.onEndReachedThreshold,
+    this.onMessageLongPress,
+    this.onMessageTap,
+    this.onSendPressed,
+    this.showUserAvatars = true,
+    this.showUserNames = true,
+    this.theme,
+    this.l10n = const ChatwootL10n(),
+    this.onWelcome,
+    this.onPing,
+    this.onConfirmedSubscription,
+    this.onMessageReceived,
+    this.onMessageSent,
+    this.onMessageDelivered,
+    this.onMessageUpdated,
+    this.onPersistedMessagesRetrieved,
+    this.onMessagesRetrieved,
+    this.onConversationStartedTyping,
+    this.onConversationStoppedTyping,
+    this.onConversationIsOnline,
+    this.onConversationIsOffline,
+    this.onAttachmentPressed,
+    this.openFile,
+    this.onError,
+    this.isPresentedInDialog = false})
       : super(key: key);
 
   @override
   _ChatwootChatState createState() => _ChatwootChatState();
 }
 
-class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver{
+class _ChatwootChatState extends State<ChatwootChat>
+    with WidgetsBindingObserver {
   ///
   List<types.Message> _messages = [];
 
@@ -222,10 +222,10 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
       onConfirmedSubscription: () {
         widget.onConfirmedSubscription?.call();
       },
-      onConversationIsOnline: (){
+      onConversationIsOnline: () {
         widget.onConversationIsOnline?.call();
       },
-      onConversationIsOffline: (){
+      onConversationIsOffline: () {
         widget.onConversationIsOffline?.call();
       },
       onConversationStartedTyping: () {
@@ -238,7 +238,7 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
         if (widget.enablePersistence) {
           setState(() {
             _messages = persistedMessages
-                .where((m)=>m.contentType != "input_csat")
+                .where((m) => m.contentType != "input_csat")
                 .map((message) => _chatwootMessageToTextMessage(message))
                 .toList();
           });
@@ -251,17 +251,19 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
         }
         setState(() {
           final chatMessages = messages
-              .where((m)=>m.contentType != "input_csat")
-              .map((message){
-                return _chatwootMessageToTextMessage(message);
+              .where((m) => m.contentType != "input_csat")
+              .map((message) {
+            return _chatwootMessageToTextMessage(message);
           })
               .toList();
           final mergedMessages = mergeLists(
               list1: chatMessages, list2: _messages,
-              getItemKey: (item)=>item.id,
-              merger: (item1, item2)=>item1
+              getItemKey: (item) => item.id,
+              merger: (item1, item2) => item1
           );
-          final now = DateTime.now().millisecondsSinceEpoch;
+          final now = DateTime
+              .now()
+              .millisecondsSinceEpoch;
           mergedMessages.sort((a, b) {
             return (b.createdAt ?? now).compareTo(a.createdAt ?? now);
           });
@@ -270,7 +272,7 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
         widget.onMessagesRetrieved?.call(messages);
       },
       onMessageReceived: (chatwootMessage) {
-        if(chatwootMessage.contentType == "input_csat"){
+        if (chatwootMessage.contentType == "input_csat") {
           //csat message is handled manually
           return;
         }
@@ -286,31 +288,30 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
         widget.onMessageUpdated?.call(chatwootMessage);
       },
       onMessageSent: (chatwootMessage, echoId) {
-        types.Message textMessage = _chatwootMessageToTextMessage(chatwootMessage, echoId: echoId, messageStatus: types.Status.sent);
+        types.Message textMessage = _chatwootMessageToTextMessage(
+            chatwootMessage, echoId: echoId, messageStatus: types.Status.sent);
         _handleMessageSent(textMessage);
         widget.onMessageSent?.call(chatwootMessage);
       },
       onConversationResolved: (conversationUuid) {
-
         final resolvedMessage = types.TextMessage(
             id: "resolved",
             text: widget.l10n.conversationResolvedMessage,
             author: types.User(
-                id: idGen.v4(),),
+              id: idGen.v4(),),
             status: types.Status.delivered);
         _addMessage(resolvedMessage);
         final csatMessage = types.CustomMessage(
             id: "csat",
             author: types.User(
-                id: idGen.v4(),),
+              id: idGen.v4(),),
             metadata: {
               "conversationUuid": conversationUuid
             },
             status: types.Status.delivered);
         _addMessage(csatMessage);
       },
-      onCsatSurveyResponseRecorded: (feedback){
-
+      onCsatSurveyResponseRecorded: (feedback) {
         final resolvedMessage = types.CustomMessage(
             id: "csat",
             author: types.User(
@@ -331,12 +332,12 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
     );
 
     ChatwootClient.create(
-            baseUrl: widget.baseUrl,
-            inboxIdentifier: widget.inboxIdentifier,
-            userIdentityValidationKey: widget.userIdentityValidationKey,
-            user: widget.user,
-            enablePersistence: widget.enablePersistence,
-            callbacks: chatwootCallbacks)
+        baseUrl: widget.baseUrl,
+        inboxIdentifier: widget.inboxIdentifier,
+        userIdentityValidationKey: widget.userIdentityValidationKey,
+        user: widget.user,
+        enablePersistence: widget.enablePersistence,
+        callbacks: chatwootCallbacks)
         .then((client) {
       setState(() {
         chatwootClient = client;
@@ -382,7 +383,8 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
   }
 
 
-  types.Message _chatwootMessageToTextMessage(ChatwootMessage message, {String? echoId, types.Status? messageStatus}) {
+  types.Message _chatwootMessageToTextMessage(ChatwootMessage message,
+      {String? echoId, types.Status? messageStatus}) {
     String? avatarUrl = message.sender?.avatarUrl ?? message.sender?.thumbnail;
 
     //Sets avatar url to null if its a gravatar not found url
@@ -390,7 +392,7 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
     if (avatarUrl?.contains("?d=404") ?? false) {
       avatarUrl = null;
     }
-    final nameSplit = (message.sender?.name??"C ").split(" ");
+    final nameSplit = (message.sender?.name ?? "C ").split(" ");
     final firstName = nameSplit.first;
     final lastName = nameSplit.last;
     types.User author = message.isMine
@@ -402,16 +404,17 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
       imageUrl: avatarUrl,
     );
     final metadata = <String, dynamic>{
-      "sentAt": DateFormat("MMM d, hh:mm a").format(DateTime.parse(message.createdAt))
+      "sentAt": DateFormat("MMM d, hh:mm a").format(
+          DateTime.parse(message.createdAt))
     };
-    if(message.attachments?.first.dataUrl?.isNotEmpty ?? false){
+    if (message.attachments?.first.dataUrl?.isNotEmpty ?? false) {
       Uri uri = Uri.parse(message.attachments!.first.dataUrl!);
 
       // Get the last path segment from the URL (after the last '/')
       String fileName = uri.pathSegments.isNotEmpty
           ? uri.pathSegments.last
           : '';
-      if(message.attachments!.first.fileType == "image"){
+      if (message.attachments!.first.fileType == "image") {
         return types.ImageMessage(
             id: echoId ?? message.id.toString(),
             author: author,
@@ -420,8 +423,10 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
             size: message.attachments!.first.fileSize ?? 0,
             uri: message.attachments!.first.dataUrl!,
             status: messageStatus ?? types.Status.seen,
-            createdAt: DateTime.parse(message.createdAt).millisecondsSinceEpoch);
-      }else if(message.attachments!.first.fileType == "video"){
+            createdAt: DateTime
+                .parse(message.createdAt)
+                .millisecondsSinceEpoch);
+      } else if (message.attachments!.first.fileType == "video") {
         final videoMessage = types.VideoMessage(
             id: echoId ?? message.id.toString(),
             author: author,
@@ -432,22 +437,27 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
             size: message.attachments!.first.fileSize ?? 0,
             uri: message.attachments!.first.dataUrl!,
             status: messageStatus ?? types.Status.seen,
-            createdAt: DateTime.parse(message.createdAt).millisecondsSinceEpoch);
+            createdAt: DateTime
+                .parse(message.createdAt)
+                .millisecondsSinceEpoch);
 
-        videoPreviewLoader.getPreview(jobId: videoMessage.id, uri: videoMessage.uri);
+        videoPreviewLoader.getPreview(
+            jobId: videoMessage.id, uri: videoMessage.uri);
         return videoMessage;
-      }else if(message.attachments!.first.fileType == "audio"){
+      } else if (message.attachments!.first.fileType == "audio") {
         return types.AudioMessage(
             id: echoId ?? message.id.toString(),
             author: author,
-            duration:Duration.zero,
+            duration: Duration.zero,
             name: fileName,
             metadata: metadata,
             size: message.attachments!.first.fileSize ?? 0,
             uri: message.attachments!.first.dataUrl!,
             status: messageStatus ?? types.Status.seen,
-            createdAt: DateTime.parse(message.createdAt).millisecondsSinceEpoch);
-      }else{
+            createdAt: DateTime
+                .parse(message.createdAt)
+                .millisecondsSinceEpoch);
+      } else {
         return types.FileMessage(
             id: echoId ?? message.id.toString(),
             author: author,
@@ -456,7 +466,9 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
             size: message.attachments!.first.fileSize ?? 0,
             uri: message.attachments!.first.dataUrl!,
             status: messageStatus ?? types.Status.seen,
-            createdAt: DateTime.parse(message.createdAt).millisecondsSinceEpoch);
+            createdAt: DateTime
+                .parse(message.createdAt)
+                .millisecondsSinceEpoch);
       }
     }
 
@@ -466,7 +478,9 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
         text: message.content ?? "",
         metadata: metadata,
         status: types.Status.seen,
-        createdAt: DateTime.parse(message.createdAt).millisecondsSinceEpoch);
+        createdAt: DateTime
+            .parse(message.createdAt)
+            .millisecondsSinceEpoch);
   }
 
   void _addMessage(types.Message message) {
@@ -490,10 +504,8 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
     });
   }
 
-  void _handlePreviewDataFetched(
-    types.TextMessage message,
-    types.PreviewData previewData,
-  ) {
+  void _handlePreviewDataFetched(types.TextMessage message,
+      types.PreviewData previewData,) {
     final index = _messages.indexWhere((element) => element.id == message.id);
     final updatedMetaData = _messages[index].metadata ?? Map();
     updatedMetaData["previewData"] = previewData;
@@ -508,7 +520,6 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
 
 
   void _handleMessageTap(BuildContext _, types.Message message) async {
-
     if (message.status == types.Status.error && message is types.TextMessage) {
       _handleResendMessage(message);
       return;
@@ -517,36 +528,31 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
       var localPath = message.uri;
 
       if (localPath.startsWith('http')) {
+        final documentsDir = (await getApplicationDocumentsDirectory()).path;
+        final cacheLocalPath = '$documentsDir/${message.name}';
 
-          final documentsDir = (await getApplicationDocumentsDirectory()).path;
-          final cacheLocalPath = '$documentsDir/${message.name}';
-
-          if (!File(cacheLocalPath).existsSync()) {
-
-            final client = http.Client();
-            final request = await client.get(Uri.parse(localPath));
-            final bytes = request.bodyBytes;
-            final file = File(cacheLocalPath);
-            await file.writeAsBytes(bytes);
-          }
-          localPath = cacheLocalPath;
-
+        if (!File(cacheLocalPath).existsSync()) {
+          final client = http.Client();
+          final request = await client.get(Uri.parse(localPath));
+          final bytes = request.bodyBytes;
+          final file = File(cacheLocalPath);
+          await file.writeAsBytes(bytes);
+        }
+        localPath = cacheLocalPath;
       }
       widget.onMessageTap?.call(context, message);
 
       await widget.openFile?.call(localPath);
     }
 
-    if(message is types.ImageMessage){
+    if (message is types.ImageMessage) {
       final imageProvider = CachedNetworkImageProvider(message.uri);
       showImageViewer(context, imageProvider);
     }
   }
 
 
-  void _handleMessageSent(
-    types.Message message,
-  ) {
+  void _handleMessageSent(types.Message message,) {
     final index = _messages.indexWhere((element) => element.id == message.id);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -556,11 +562,9 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
     });
   }
 
-  void _handleMessageUpdated(
-      types.Message message,
-      ) {
+  void _handleMessageUpdated(types.Message message,) {
     final index = _messages.indexWhere((element) => element.id == message.id);
-    if(index == -1){
+    if (index == -1) {
       return;
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -570,12 +574,9 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
     });
   }
 
-  void _handleVideoPreviewLoaded(
-      VideoMessagePreviewResult result
-  ) {
-
+  void _handleVideoPreviewLoaded(VideoMessagePreviewResult result) {
     final index = _messages.indexWhere((element) => element.id == result.jobId);
-    if(index > -1){
+    if (index > -1) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         setState(() {
           _messages[index] = _messages[index].copyWith(metadata: {
@@ -589,7 +590,9 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
   void _handleSendPressed(String message) {
     final textMessage = types.TextMessage(
         author: _user,
-        createdAt: DateTime.now().millisecondsSinceEpoch,
+        createdAt: DateTime
+            .now()
+            .millisecondsSinceEpoch,
         id: const Uuid().v4(),
         text: message,
         status: types.Status.sending);
@@ -601,24 +604,28 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
     widget.onSendPressed?.call(message);
   }
 
-  void _handleAttachmentPressed() async{
+  void _handleAttachmentPressed() async {
     final attachment = await widget.onAttachmentPressed?.call();
-    if(attachment != null){
+    if (attachment != null) {
       types.Message message;
-      if(lookupMimeType(attachment.name)?.startsWith("image") ?? false){
+      if (lookupMimeType(attachment.name)?.startsWith("image") ?? false) {
         message = types.ImageMessage(
             author: _user,
-            createdAt: DateTime.now().millisecondsSinceEpoch,
+            createdAt: DateTime
+                .now()
+                .millisecondsSinceEpoch,
             id: const Uuid().v4(),
             name: attachment.name,
             uri: attachment.path,
             size: attachment.bytes.length,
             status: types.Status.sending);
-      }else if(lookupMimeType(attachment.name)?.startsWith("video") ?? false){
-
+      } else
+      if (lookupMimeType(attachment.name)?.startsWith("video") ?? false) {
         message = types.VideoMessage(
             author: _user,
-            createdAt: DateTime.now().millisecondsSinceEpoch,
+            createdAt: DateTime
+                .now()
+                .millisecondsSinceEpoch,
             id: const Uuid().v4(),
             name: attachment.name,
             uri: attachment.path,
@@ -626,20 +633,25 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
             status: types.Status.sending);
 
         videoPreviewLoader.getPreview(jobId: message.id, uri: attachment.path);
-      }else if(lookupMimeType(attachment.name)?.startsWith("audio") ?? false){
+      } else
+      if (lookupMimeType(attachment.name)?.startsWith("audio") ?? false) {
         message = types.AudioMessage(
             author: _user,
-            createdAt: DateTime.now().millisecondsSinceEpoch,
+            createdAt: DateTime
+                .now()
+                .millisecondsSinceEpoch,
             id: const Uuid().v4(),
             name: attachment.name,
             uri: attachment.path,
             size: attachment.bytes.length,
             duration: Duration.zero,
             status: types.Status.sending);
-      }else{
+      } else {
         message = types.FileMessage(
             author: _user,
-            createdAt: DateTime.now().millisecondsSinceEpoch,
+            createdAt: DateTime
+                .now()
+                .millisecondsSinceEpoch,
             id: const Uuid().v4(),
             name: attachment.name,
             uri: attachment.path,
@@ -650,7 +662,9 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
       _addMessage(message);
 
       chatwootClient!
-          .sendMessage(content: attachment.name, echoId: message.id, attachment: [attachment]);
+          .sendMessage(content: attachment.name,
+          echoId: message.id,
+          attachment: [attachment]);
     }
   }
 
@@ -666,29 +680,29 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
         children: [
           //offscreen video player used to fetch first frame of video messages. media_kit screenshot doesn't work without
           //controller tied to the video widget
-          IgnorePointer(child:Opacity(opacity: 0,child: Video(controller: controller, fit: BoxFit.contain,))),
+          IgnorePointer(child: Opacity(opacity: 0,
+              child: Video(controller: controller, fit: BoxFit.contain,))),
           //actual chat
           Column(
             children: [
               Flexible(
                 child: Padding(
-                  padding: EdgeInsets.only(
-                      left: horizontalPadding, right: horizontalPadding),
+                  padding: EdgeInsets.zero,
                   child: Chat(
                     messages: _messages,
                     onMessageTap: _handleMessageTap,
-                    onPreviewDataFetched: (_,__){},
-                    onSendPressed: (_){},
+                    onPreviewDataFetched: (_, __) {},
+                    onSendPressed: (_) {},
                     user: _user,
                     onEndReached: widget.onEndReached,
                     onEndReachedThreshold: widget.onEndReachedThreshold,
                     onMessageLongPress: widget.onMessageLongPress,
-                    onAttachmentPressed: (){},
+                    onAttachmentPressed: () {},
                     showUserAvatars: widget.showUserAvatars,
                     showUserNames: widget.showUserNames,
                     theme: theme,
                     disableImageGallery: true,
-                    dateHeaderBuilder: (_){
+                    dateHeaderBuilder: (_) {
                       return SizedBox();
                     },
                     customBottomWidget: ChatInput(
@@ -696,7 +710,8 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
                         l10n: widget.l10n,
                         onMessageSent: _handleSendPressed,
                         onAttachmentPressed: _handleAttachmentPressed),
-                    textMessageBuilder: (message, {messageWidth=0, showName=true}){
+                    textMessageBuilder: (message,
+                        {messageWidth = 0, showName = true}) {
                       return TextChatMessage(
                           theme: theme,
                           message: message,
@@ -705,7 +720,7 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
                           onPreviewFetched: _handlePreviewDataFetched
                       );
                     },
-                    videoMessageBuilder: (message, {messageWidth=0}){
+                    videoMessageBuilder: (message, {messageWidth = 0}) {
                       return VideoChatMessage(
                           theme: theme,
                           message: message,
@@ -713,40 +728,43 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
                           maxWidth: messageWidth
                       );
                     },
-                    audioMessageBuilder: (message, {messageWidth=0}){
+                    audioMessageBuilder: (message, {messageWidth = 0}) {
                       return AudioChatMessage(
-                          theme: theme,
-                          message: message,
-                          isMine: message.author.id == _user.id,
+                        theme: theme,
+                        message: message,
+                        isMine: message.author.id == _user.id,
                       );
                     },
-                    avatarBuilder: (user){
+                    avatarBuilder: (user) {
                       return Row(
                         children: [
                           ClipRRect(
                             borderRadius: BorderRadius.all(Radius.circular(15)),
                             child: CachedNetworkImage(
-                                imageUrl: user.imageUrl ?? '',
-                                width: 30,
-                                height: 30,
-                                fit:BoxFit.cover,
-                                errorWidget: (_,__, ___){
-                                  String name = "${user.firstName} ${user.lastName}";
-                                  List<String> words = name.trim().split(RegExp(r'\s+'));
-                                  String initials = words.map((word) => word[0].toUpperCase()).join();
-                                  return PlaceholderCircle(
-                                    text: initials,
-                                    textColor: theme.primaryColor,
-                                  );
-                                },
+                              imageUrl: user.imageUrl ?? '',
+                              width: 30,
+                              height: 30,
+                              fit: BoxFit.cover,
+                              errorWidget: (_, __, ___) {
+                                String name = "${user.firstName} ${user
+                                    .lastName}";
+                                List<String> words = name.trim().split(
+                                    RegExp(r'\s+'));
+                                String initials = words.map((word) =>
+                                    word[0].toUpperCase()).join();
+                                return PlaceholderCircle(
+                                  text: initials,
+                                  textColor: theme.primaryColor,
+                                );
+                              },
                             ),
                           ),
                           SizedBox(width: 5,)
                         ],
                       );
                     },
-                    customMessageBuilder:  (message, {messageWidth=0}){
-                      if(message.metadata?["feedback"] != null){
+                    customMessageBuilder: (message, {messageWidth = 0}) {
+                      if (message.metadata?["feedback"] != null) {
                         return RecordedCsatChatMessage(
                           theme: theme,
                           l10n: widget.l10n,
@@ -755,40 +773,42 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
                         );
                       }
                       return CSATChatMessage(
-                          theme: theme,
-                          l10n: widget.l10n,
-                          message: message,
-                          maxWidth: messageWidth,
-                          sendCsatResults: (rating, feedback){
-                            chatwootClient?.sendCsatSurveyResults(message.metadata!['conversationUuid'], rating, feedback);
-                          },
+                        theme: theme,
+                        l10n: widget.l10n,
+                        message: message,
+                        maxWidth: messageWidth,
+                        sendCsatResults: (rating, feedback) {
+                          chatwootClient?.sendCsatSurveyResults(
+                              message.metadata!['conversationUuid'], rating,
+                              feedback);
+                        },
                       );
                     },
                     l10n: widget.l10n,
                   ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Image.asset(
-                      "assets/logo_grey.png",
-                      package: 'chatwoot_sdk',
-                      width: 15,
-                      height: 15,
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 8.0),
-                      child: Text(
-                        "Powered by Chatwoot",
-                        style: TextStyle(color: Colors.black45, fontSize: 12),
-                      ),
-                    )
-                  ],
-                ),
-              )
+              // Padding(
+              //   padding: const EdgeInsets.all(0.0),
+              //   child: Row(
+              //     mainAxisAlignment: MainAxisAlignment.center,
+              //     children: [
+              //       Image.asset(
+              //         "assets/logo_grey.png",
+              //         package: 'chatwoot_sdk',
+              //         width: 15,
+              //         height: 15,
+              //       ),
+              //       Padding(
+              //         padding: const EdgeInsets.only(left: 8.0),
+              //         child: Text(
+              //           "Powered by Chatwoot",
+              //           style: TextStyle(color: Colors.black45, fontSize: 12),
+              //         ),
+              //       )
+              //     ],
+              //   ),
+              // )
             ],
           ),
         ],
@@ -810,9 +830,9 @@ class _ChatwootChatState extends State<ChatwootChat> with WidgetsBindingObserver
     videoPreviewLoader.dispose();
     LinkMetadata.dispose();
     controller.player.dispose();
-    _messages.forEach((m){
-      if(m is types.VideoMessage){
-        final controller= m.metadata?["controller"] as VideoController?;
+    _messages.forEach((m) {
+      if (m is types.VideoMessage) {
+        final controller = m.metadata?["controller"] as VideoController?;
         controller?.player.dispose();
       }
     });
